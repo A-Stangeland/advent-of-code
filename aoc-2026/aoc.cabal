@@ -15,6 +15,7 @@ library
   hs-source-dirs:   src
   exposed-modules:  AoC.Common
                     Day01
+                    Day02
                     -- Add new days here: Day02, Day03, ...
 
 executable aoc

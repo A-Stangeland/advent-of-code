@@ -1,14 +1,16 @@
 module Main (main) where
 
 import AoC.Common (inputPath)
-import qualified Day01
+import Day01 qualified
+import Day02 qualified
 import System.Environment (getArgs)
 import Text.Read (readMaybe)
 
 -- | Register each new day here.
 solutions :: [(Int, String -> (String, String))]
 solutions =
-  [ (1, Day01.solve)
+  [ (1, Day01.solve),
+    (2, Day02.solve)
   ]
 
 main :: IO ()
