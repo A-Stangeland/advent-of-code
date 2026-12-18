@@ -8,7 +8,7 @@
 
 ## Daily loop
 
-1. Save your puzzle input as `inputs/day01.txt` (two-digit day number).
+1. Save your puzzle input as `data/day01.txt` (two-digit day number).
 2. Paste the example into `example` in `src/Day01.hs`.
 3. Work in the REPL:
 
@@ -24,14 +24,17 @@
 
    ```
    cabal run aoc -- 1
-   cabal run aoc -- 1 inputs/test.txt   -- or any other file
+   cabal run aoc -- 1 data/test.txt   -- or any other file
    ```
 
 ## Adding a new day
 
-1. `cp src/Day01.hs src/Day02.hs` and change `module Day01` to `module Day02`.
-2. Add `Day02` under `exposed-modules` in `aoc.cabal`.
-3. In `app/Main.hs`, add `import qualified Day02` and `(2, Day02.solve)` to `solutions`.
+```
+./new-day.sh       # next day after the highest existing one
+./new-day.sh 5     # or a specific day
+```
+
+This creates `src/DayNN.hs` from a template, adds it to `exposed-modules` in `aoc.cabal`, registers it in `app/Main.hs`, and creates an empty `data/dayNN.txt` for your input.
 
 ## What's in `AoC.Common`
 
