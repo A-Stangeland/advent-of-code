@@ -1,0 +1,29 @@
+module Main (main) where
+
+import AoC.Common (inputPath)
+import qualified Day01
+import System.Environment (getArgs)
+import Text.Read (readMaybe)
+
+-- | Register each new day here.
+solutions :: [(Int, String -> (String, String))]
+solutions =
+  [ (1, Day01.solve)
+  ]
+
+main :: IO ()
+main = do
+  args <- getArgs
+  case args of
+    [d] | Just day <- readMaybe d -> run day (inputPath day)
+    [d, file] | Just day <- readMaybe d -> run day file
+    _ -> putStrLn "usage: cabal run aoc -- DAY [INPUT_FILE]"
+
+run :: Int -> FilePath -> IO ()
+run day file = case lookup day solutions of
+  Nothing -> putStrLn ("Day " ++ show day ++ " isn't registered in app/Main.hs yet")
+  Just solve -> do
+    raw <- readFile file
+    let (p1, p2) = solve raw
+    putStrLn ("Part 1: " ++ p1)
+    putStrLn ("Part 2: " ++ p2)

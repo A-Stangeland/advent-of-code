@@ -1,0 +1,24 @@
+cabal-version:      3.0
+name:               aoc
+version:            0.1.0.0
+synopsis:           Advent of Code solutions in Haskell
+build-type:         Simple
+
+common shared
+  default-language: GHC2021
+  ghc-options:      -Wall -O2
+  build-depends:    base >=4.14 && <5
+                  , containers
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:  AoC.Common
+                    Day01
+                    -- Add new days here: Day02, Day03, ...
+
+executable aoc
+  import:           shared
+  hs-source-dirs:   app
+  main-is:          Main.hs
+  build-depends:    aoc
