@@ -14,6 +14,7 @@ module AoC.Common
     parseGrid,
     showGrid,
     (.+.),
+    (.-.),
     neighbors4,
     neighbors8,
 
@@ -113,6 +114,11 @@ showGrid g
 (r1, c1) .+. (r2, c2) = (r1 + r2, c1 + c2)
 
 infixl 6 .+.
+
+(.-.) :: Point -> Point -> Point
+(r1, c1) .-. (r2, c2) = (r1 - r2, c1 - c2)
+
+infixl 6 .-.
 
 neighbors4 :: Point -> [Point]
 neighbors4 p = map (p .+.) [(-1, 0), (1, 0), (0, -1), (0, 1)]

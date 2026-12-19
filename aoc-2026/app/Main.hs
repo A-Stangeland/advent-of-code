@@ -3,6 +3,7 @@ module Main (main) where
 import AoC.Common (inputPath)
 import Day01 qualified
 import Day02 qualified
+import Day03 qualified
 import System.Environment (getArgs)
 import Text.Read (readMaybe)
 
@@ -10,7 +11,8 @@ import Text.Read (readMaybe)
 solutions :: [(Int, String -> (String, String))]
 solutions =
   [ (1, Day01.solve),
-    (2, Day02.solve)
+    (2, Day02.solve),
+    (3, Day03.solve)
   ]
 
 main :: IO ()
