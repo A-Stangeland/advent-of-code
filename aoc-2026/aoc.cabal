@@ -18,6 +18,7 @@ library
                     Day02
                     Day03
                     Day04
+                    Day05
                     -- Add new days here: Day02, Day03, ...
 
 executable aoc
